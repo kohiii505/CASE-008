@@ -121,6 +121,58 @@ body {
     position: absolute;
     bottom: 25px;
     font-size: 9px;
+    .briefing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.briefing h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.briefing .file {
+    border-top: 1px solid var(--burgundy);
+    border-bottom: 1px solid var(--burgundy);
+    padding: 25px 35px;
+    margin: 40px 0;
+    text-align: left;
+    line-height: 2.5;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.briefing .message {
+    max-width: 400px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.briefing button {
+    padding: 15px 35px;
+    background: transparent;
+    border: 1px solid var(--burgundy);
+    color: var(--ivory);
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.briefing button:hover {
+    background: var(--burgundy);
+    box-shadow: 0 0 25px rgba(100,29,43,0.3);
+}
     letter-spacing: 3px;
     color: #51494b;
 }
