@@ -25,3 +25,102 @@ body {
     background: var(--burgundy);
     color: white;
 }
+.opening {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.opening::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(100,29,43,0.15), transparent 70%);
+    z-index: 0;
+}
+
+.opening > * {
+    position: relative;
+    z-index: 1;
+}
+
+.classification {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 45px;
+}
+
+.case-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 110px;
+    color: var(--ivory);
+    line-height: 1;
+    letter-spacing: 8px;
+}
+
+.opening h1 {
+    font-size: 13px;
+    letter-spacing: 9px;
+    font-weight: 400;
+    margin-top: 20px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    margin-top: 16px;
+}
+
+.divider {
+    width: 55px;
+    height: 1px;
+    background: var(--burgundy);
+    margin: 35px 0;
+}
+
+.warning {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--red);
+}
+
+.instruction {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 45px;
+    color: var(--muted);
+}
+
+.access-button {
+    margin-top: 18px;
+    padding: 15px 35px;
+    background: transparent;
+    border: 1px solid var(--burgundy);
+    color: var(--ivory);
+    letter-spacing: 3px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.access-button:hover {
+    background: var(--burgundy);
+    box-shadow: 0 0 25px rgba(100,29,43,0.3);
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #51494b;
+}
