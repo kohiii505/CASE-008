@@ -130,6 +130,17 @@ body {
     text-align: center;
     padding: 40px 20px;
 }
+.briefing {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+}
 
 .briefing h1 {
     font-family: 'Cormorant Garamond', serif;
@@ -172,7 +183,4 @@ body {
 .briefing button:hover {
     background: var(--burgundy);
     box-shadow: 0 0 25px rgba(100,29,43,0.3);
-}
-    letter-spacing: 3px;
-    color: #51494b;
 }
