@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
 
 :root {
@@ -25,6 +26,9 @@ body {
     background: var(--burgundy);
     color: white;
 }
+
+/* OPENING SCREEN */
+
 .opening {
     min-height: 100vh;
     display: flex;
@@ -121,15 +125,12 @@ body {
     position: absolute;
     bottom: 25px;
     font-size: 9px;
-    .briefing {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 40px 20px;
+    letter-spacing: 3px;
+    color: #51494b;
 }
+
+/* BRIEFING SCREEN */
+
 .briefing {
     min-height: 100vh;
     width: 100%;
@@ -139,7 +140,6 @@ body {
     justify-content: center;
     text-align: center;
     padding: 40px 20px;
-    position: relative;
 }
 
 .briefing h1 {
