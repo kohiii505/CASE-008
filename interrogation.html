@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CASE 009 — Interrogation Room</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        .quiz-container {
+            width: 100%;
+            max-width: 650px;
+            margin: 35px auto;
+            text-align: left;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 4px;
+            background: #30252a;
+            margin: 20px 0 30px;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #a33b4c;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            margin: 25px 0;
+            line-height: 1.4;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            background: #120f11;
+            border: 1px solid #49343b;
+            color: #e9dfd4;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            border-color: #a33b4c;
+            background: #211519;
+        }
+
+        .quiz-option:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .quiz-option.correct {
+            border-color: #789779;
+            background: #172019;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #a33b4c;
+            background: #29151a;
+        }
+
+        .quiz-feedback {
+            min-height: 45px;
+            margin: 22px 0;
+            color: #c99ba5;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .quiz-button {
+            display: inline-block;
+            padding: 13px 25px;
+            margin-top: 10px;
+            background: #641d2b;
+            border: 1px solid #a33b4c;
+            color: #e9dfd4;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .quiz-button:hover {
+            background: #812a3b;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 35px 10px;
+        }
+
+        .quiz-score {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 55px;
+            color: #c98b98;
+            margin: 25px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .quiz-small {
+            color: #81777a;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="briefing">
+
+        <p class="classification">
+            CASE 009 // CLASSIFIED INTERROGATION
+        </p>
+
+        <p class="case-number">08</p>
+
+        <h1>THE INTERROGATION ROOM</h1>
+
+        <p class="subtitle">
+            How well does the subject know the investigator?
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="file">
+
+            <p>FILE ID: I-009</p>
+            <p>SUBJECT: SAUBHAGYA</p>
+            <p>FILE TYPE: RELATIONSHIP KNOWLEDGE TEST</p>
+            <p>STATUS: READY FOR INTERROGATION</p>
+            <p>QUESTIONS: 10</p>
+
+        </div>
+
+        <p class="message">
+            The subject has been summoned
+            for questioning.
+            <br><br>
+            Ten questions have been prepared.
+            Each answer will be recorded.
+            <br><br>
+            Choose carefully.
+            The investigator is watching.
+        </p>
+
+        <div class="quiz-container" id="quiz">
+
+            <p class="quiz-small" id="question-number">
+                QUESTION 01 / 10
+            </p>
+
+            <div class="quiz-progress">
+                <div class="quiz-progress-fill" id="progress"></div>
+            </div>
+
+            <h2 class="quiz-question" id="question">
+                Loading question...
+            </h2>
+
+            <div id="options"></div>
+
+            <p class="quiz-feedback" id="feedback"></p>
+
+            <button
+                class="quiz-button hidden"
+                id="next-button"
+                onclick="nextQuestion()">
+                NEXT QUESTION →
+            </button>
+
+        </div>
+
+        <div class="quiz-result hidden" id="result">
+
+            <p class="classification">
+                INTERROGATION COMPLETE
+            </p>
+
+            <h2>FINAL INVESTIGATION REPORT</h2>
+
+            <p class="quiz-score" id="score">0/10</p>
+
+            <p id="verdict"></p>
+
+            <p class="message">
+                The investigator has reviewed
+                all submitted answers.
+                <br><br>
+                Regardless of the final score,
+                the subject remains
+                an important part of this case.
+            </p>
+
+            <button class="quiz-button" onclick="restartQuiz()">
+                RETAKE INTERROGATION
+            </button>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="footer">
+            CASE 009 // SUBJECT: SAUBHAGYA
+        </p>
+
+        <a href="music.html" class="access-button">
+            ← PREVIOUS FILE
+        </a>
+
+        <a href="evidence.html" class="access-button">
+            RETURN TO EVIDENCE ROOM
+        </a>
+
+    </main>
+
+    <script>
+
+        const questions = [
+
+            {
+                question: "What nickname does the subject frequently use for the investigator?",
+                options: ["Baby", "Kali", "Kohinoor", "Nanu"],
+                answer: 1,
+                explanation: "KALI. A signature nickname."
+            },
+
+            {
+                question: "Which affectionate nickname does the subject also use?",
+                options: ["Princess", "Sunshine", "Baby", "Darling"],
+                answer: 2,
+                explanation: "BABY. An investigator-approved answer."
+            },
+
+            {
+                question: "Which name does the subject occasionally use for the investigator?",
+                options: ["Noor", "Kohinoor", "Maya", "Princess"],
+                answer: 1,
+                explanation: "KOHINOOR. A special little name."
+            },
+
+            {
+                question: "What phrase does the subject use to reassure the investigator?",
+                options: ["Don't worry", "Ma chu ta", "Trust me", "Everything is fine"],
+                answer: 1,
+                explanation: "MA CHU TA. The words that stay."
+            },
+
+            {
+                question: "What does the subject regularly remind the investigator to do?",
+                options: ["Study", "Sleep early", "Pani khau", "Call him"],
+                answer: 2,
+                explanation: "PANI KHAU. The classic reminder."
+            },
+
+            {
+                question: "Which combination best represents the subject's texting vocabulary?",
+                options: [
+                    "Okay, sure, fine",
+                    "Amuii, awww, lauu na",
+                    "Hello, goodbye, thanks",
+                    "Yes, no, maybe"
+                ],
+                answer: 1,
+                explanation: "AMUII, AWWW, LAUU NA. Unmistakably him."
+            },
+
+            {
+                question: "What does the subject sometimes call the investigator that makes her smile?",
+                options: ["Princess", "Mommy", "Sunshine", "Madam"],
+                answer: 1,
+                explanation: "MOMMY. The investigator has been exposed."
+            },
+
+            {
+                question: "What name did the subject and investigator discuss for their hypothetical future daughter?",
+                options: ["Aanya", "Noor", "Maya", "Zara"],
+                answer: 1,
+                explanation: "NOOR. Inspired by Kohinoor."
+            },
+
+            {
+                question: "What does the investigator want most when it comes to spending time with the subject?",
+                options: [
+                    "Going somewhere expensive",
+                    "Having everything planned",
+                    "Doing anything, as long as they're together",
+                    "Always choosing the activity herself"
+                ],
+                answer: 2,
+                explanation: "Anything is special when they're together."
+            },
+
+            {
+                question: "Which phrases are especially characteristic of the subject?",
+                options: [
+                    "Good girl and mommy",
+                    "See you and goodbye",
+                    "Good morning and goodnight",
+                    "Okay and understood"
+                ],
+                answer: 0,
+                explanation: "GOOD GIRL AND MOMMY. Case closed."
+            }
+
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionElement =
+            document.getElementById("question");
+
+        const optionsElement =
+            document.getElementById("options");
+
+        const feedbackElement =
+            document.getElementById("feedback");
+
+        const nextButton =
+            document.getElementById("next-button");
+
+        const progressElement =
+            document.getElementById("progress");
+
+        function loadQuestion() {
+
+            answered = false;
+
+            const q = questions[currentQuestion];
+
+            document.getElementById("question-number").textContent =
+                `QUESTION ${String(currentQuestion + 1).padStart(2, "0")} / 10`;
+
+            questionElement.textContent = q.question;
+
+            progressElement.style.width =
+                `${(currentQuestion / questions.length) * 100}%`;
+
+            optionsElement.innerHTML = "";
+            feedbackElement.textContent = "";
+            nextButton.classList.add("hidden");
+
+            q.options.forEach((option, index) => {
+
+                const button = document.createElement("button");
+
+                button.className = "quiz-option";
+                button.textContent = option;
+
+                button.onclick = () => selectAnswer(index);
+
+                optionsElement.appendChild(button);
+
+            });
+
+        }
+
+        function selectAnswer(selected) {
+
+            if (answered) return;
+
+            answered = true;
+
+            const q = questions[currentQuestion];
+
+            const buttons =
+                optionsElement.querySelectorAll(".quiz-option");
+
+            buttons.forEach((button, index) => {
+
+                button.disabled = true;
+
+                if (index === q.answer) {
+                    button.classList.add("correct");
+                }
+
+                if (index === selected && selected !== q.answer) {
+                    button.classList.add("incorrect");
+                }
+
+            });
+
+            if (selected === q.answer) {
+
+                score++;
+
+                feedbackElement.textContent =
+                    "CORRECT. " + q.explanation;
+
+            } else {
+
+                feedbackElement.textContent =
+                    "INCORRECT. " + q.explanation;
+
+            }
+
+            nextButton.textContent =
+                currentQuestion === questions.length - 1
+                ? "VIEW FINAL REPORT →"
+                : "NEXT QUESTION →";
+
+            nextButton.classList.remove("hidden");
+
+        }
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+
+                loadQuestion();
+
+            } else {
+
+                showResult();
+
+            }
+
+        }
+
+        function showResult() {
+
+            document.getElementById("quiz").classList.add("hidden");
+
+            document.getElementById("result").classList.remove("hidden");
+
+            document.getElementById("score").textContent =
+                `${score}/10`;
+
+            let verdict = "";
+
+            if (score === 10) {
+
+                verdict =
+                    "PERFECT SCORE. The subject knows the investigator exceptionally well. Investigation complete.";
+
+            } else if (score >= 8) {
+
+                verdict =
+                    "EXCELLENT. The subject has clearly been paying attention. Highly promising results.";
+
+            } else if (score >= 5) {
+
+                verdict =
+                    "NOT BAD. Some details require further investigation. The subject may need to pay closer attention.";
+
+            } else {
+
+                verdict =
+                    "FURTHER INVESTIGATION REQUIRED. The subject has some studying to do.";
+
+            }
+
+            document.getElementById("verdict").textContent = verdict;
+
+            progressElement.style.width = "100%";
+
+        }
+
+        function restartQuiz() {
+
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+
+            document.getElementById("result").classList.add("hidden");
+            document.getElementById("quiz").classList.remove("hidden");
+
+            loadQuestion();
+
+        }
+
+        loadQuestion();
+
+    </script>
+
+</body>
+</html>
