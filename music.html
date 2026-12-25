@@ -2,167 +2,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CASE 009 — The Soundtrack</title>
-    <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASE 009 — The Soundtrack</title>
+<link rel="stylesheet" href="./style.css">
 
-    <style>
-        .navigation-link {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 18px;
-            margin: 18px auto;
-            text-align: center;
-            color: #e9dfd4 !important;
-            background: #641d2b;
-            border: 1px solid #a33b4c;
-            text-decoration: none !important;
-            font-family: inherit;
-            letter-spacing: 1px;
-        }
+<style>
+.soundtrack {
+    width: min(760px, 90%);
+    margin: 50px auto;
+    color: #e9dfd4;
+}
 
-        .navigation-link:hover {
-            background: #a33b4c;
-        }
-    </style>
+.soundtrack-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.soundtrack-header h1 {
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+    font-size: clamp(30px, 6vw, 48px);
+}
+
+.soundtrack-header p {
+    color: #b5a5a2;
+    letter-spacing: 2px;
+}
+
+.track {
+    padding: 24px;
+    margin: 18px 0;
+    background: #130e11;
+    border: 1px solid #51212d;
+    border-left: 4px solid #8c3448;
+}
+
+.track-number {
+    color: #bd7785;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.track h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    margin: 10px 0;
+}
+
+.track p {
+    line-height: 1.8;
+    color: #c8bcba;
+}
+
+.track-note {
+    color: #d69aa5 !important;
+    font-style: italic;
+    margin-top: 18px;
+}
+
+.restricted {
+    display: block;
+    text-decoration: none;
+    color: inherit !important;
+    transition: border-color 0.2s;
+}
+
+.restricted:hover {
+    border-color: #c36b80;
+}
+
+.navigation {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    clear: both;
+    margin: 55px 0 30px;
+    padding: 25px;
+    background: #100b0e;
+    border: 1px solid #743044;
+    text-align: center;
+}
+
+.navigation h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.nav-link {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 14px 0;
+    padding: 17px 12px;
+    background: #641d2b;
+    border: 1px solid #a33b4c;
+    color: #fff0e8 !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.nav-link:hover {
+    background: #8c3448;
+}
+
+.archive-footer {
+    text-align: center;
+    color: #81777a;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 35px 0;
+}
+</style>
 </head>
 
 <body>
-<main class="briefing">
 
-    <p class="classification">CASE 009 // AUDIO ARCHIVE</p>
-    <p class="case-number">06</p>
+<main class="soundtrack">
 
+<header class="soundtrack-header">
+    <p>CASE 009 // AUDIO ARCHIVE</p>
+    <p>FILE E-07</p>
     <h1>THE SOUNDTRACK OF US</h1>
+    <p>Some feelings have their own soundtrack.</p>
+</header>
 
-    <p class="subtitle">Some feelings have their own soundtrack.</p>
+<div class="track">
+    <span class="track-number">TRACK 001 // PERSONAL ASSOCIATION</span>
+    <h2>MAULA MERE MAULA</h2>
+    <p>Some songs don't really need an explanation. They just make me think of you.</p>
+    <p>This one feels like a feeling I can't quite put into words. Something soft, something familiar, something I wish I could show you instead of trying to explain.</p>
+    <p class="track-note">PERSONAL NOTE: You are somewhere in this melody.</p>
+</div>
 
-    <div class="file">
-        <p>ARCHIVE ID: S-009</p>
-        <p>SUBJECT: SAUBHAGYA</p>
-        <p>FILE TYPE: MUSICAL ASSOCIATIONS</p>
-        <p>STATUS: COLLECTING</p>
-        <p>TRACKS: 09</p>
-    </div>
+<div class="track">
+    <span class="track-number">TRACK 002 // EMOTIONAL ASSOCIATION</span>
+    <h2>AGAR TUM SAATH HO</h2>
+    <p>Some songs make you think about how much someone's presence matters.</p>
+    <p>This one reminds me that even the smallest moments with you can mean a lot. Sometimes, all I really want is to have you beside me.</p>
+    <p class="track-note">PERSONAL NOTE: Distance doesn't make you any less important.</p>
+</div>
 
-    <p class="message">
-        Not every memory is attached to a photograph.
-        <br><br>
-        Sometimes, it's attached to a song.
-        <br><br>
-        A melody that reminds you of someone.
-        A lyric that sounds a little too familiar.
-        A song that makes an ordinary moment
-        feel like something worth keeping.
-        <br><br>
-        This archive collects the songs
-        that somehow became part of the story.
-    </p>
+<div class="track">
+    <span class="track-number">TRACK 003 // HAPPY ASSOCIATION</span>
+    <h2>I LIKE ME BETTER</h2>
+    <p>And then there's this one.</p>
+    <p>The lighter side of the soundtrack. The kind of song that makes me think about smiling at my phone, laughing at your messages, and being ridiculously happy that I get to know you.</p>
+    <p class="track-note">PERSONAL NOTE: I think you might be my favourite notification.</p>
+</div>
 
-    <div class="file">
-        <p>TRACK 001 — MAULA MERE MAULA</p>
-        <p>CLASSIFICATION: PERSONAL ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>Some songs don't really need an explanation. They just make me think of you.</p>
-        <p>This one feels like a feeling I can't quite put into words. Something soft, something familiar, something I wish I could show you instead of trying to explain.</p>
-        <p>PERSONAL NOTE: You are somewhere in this melody.</p>
-    </div>
+<div class="track">
+    <span class="track-number">TRACK 004 // DEVOTIONAL ASSOCIATION</span>
+    <h2>YOU ARE MY DESTINY</h2>
+    <p>There's something about this song that makes the title feel familiar.</p>
+    <p>Not because I think everything has to be perfect or written in the stars. But because, somehow, out of all the people I could have met, I got to meet you.</p>
+    <p class="track-note">PERSONAL NOTE: A little dramatic, perhaps. But you know I have a soft spot for you.</p>
+</div>
 
-    <div class="file">
-        <p>TRACK 002 — AGAR TUM SAATH HO</p>
-        <p>CLASSIFICATION: EMOTIONAL ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>Some songs make you think about how much someone's presence matters.</p>
-        <p>This one reminds me that even the smallest moments with you can mean a lot. Sometimes, all I really want is to have you beside me.</p>
-        <p>PERSONAL NOTE: Distance doesn't make you any less important.</p>
-    </div>
+<div class="track">
+    <span class="track-number">TRACK 005 // ATTACHMENT ASSOCIATION</span>
+    <h2>BIRDS OF A FEATHER</h2>
+    <p>This one reminds me of the kind of connection that makes you want someone around for all the little things.</p>
+    <p>The ordinary days, the random conversations, the silly moments that probably wouldn't mean much to anyone else. Somehow, I want to keep collecting those moments with you.</p>
+    <p class="track-note">PERSONAL NOTE: I hope we get to make a million more little memories.</p>
+</div>
 
-    <div class="file">
-        <p>TRACK 003 — I LIKE ME BETTER</p>
-        <p>CLASSIFICATION: HAPPY ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>And then there's this one.</p>
-        <p>The lighter side of the soundtrack. The kind of song that makes me think about smiling at my phone, laughing at your messages, and being ridiculously happy that I get to know you.</p>
-        <p>PERSONAL NOTE: I think you might be my favourite notification.</p>
-    </div>
+<div class="track">
+    <span class="track-number">TRACK 006 // VULNERABILITY ASSOCIATION</span>
+    <h2>BEST</h2>
+    <p>Some songs make you think about the things you don't always know how to say out loud.</p>
+    <p>I know we're both still figuring things out, and neither of us has to have everything perfectly right. But I hope you know that what we have means a lot to me.</p>
+    <p class="track-note">PERSONAL NOTE: Even on the days when words get difficult, you're still someone I want to understand.</p>
+</div>
 
-    <div class="file">
-        <p>TRACK 004 — YOU ARE MY DESTINY</p>
-        <p>CLASSIFICATION: DEVOTIONAL ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>There's something about this song that makes the title feel familiar.</p>
-        <p>Not because I think everything has to be perfect or written in the stars. But because, somehow, out of all the people I could have met, I got to meet you.</p>
-        <p>PERSONAL NOTE: A little dramatic, perhaps. But you know I have a soft spot for you.</p>
-    </div>
+<div class="track">
+    <span class="track-number">TRACK 007 // PERSPECTIVE ASSOCIATION</span>
+    <h2>POV</h2>
+    <p>I wonder sometimes what it's like to see yourself through someone else's eyes.</p>
+    <p>I hope you know that I notice so many little things about you. The way you care, the way you joke, the way you make ordinary conversations something I look forward to.</p>
+    <p class="track-note">PERSONAL NOTE: I wish you could see some of the things I see when I look at you.</p>
+</div>
 
-    <div class="file">
-        <p>TRACK 005 — BIRDS OF A FEATHER</p>
-        <p>CLASSIFICATION: ATTACHMENT ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>This one reminds me of the kind of connection that makes you want someone around for all the little things.</p>
-        <p>The ordinary days, the random conversations, the silly moments that probably wouldn't mean much to anyone else. Somehow, I want to keep collecting those moments with you.</p>
-        <p>PERSONAL NOTE: I hope we get to make a million more little memories.</p>
-    </div>
+<div class="track">
+    <span class="track-number">TRACK 008 // WHAT-IF ASSOCIATION</span>
+    <h2>BACK TO FRIENDS</h2>
+    <p>Some songs make you think about how strange it is that one person can become such an important part of your life.</p>
+    <p>I think about how we started, all the conversations that followed, and how much has changed since then. I wouldn't want to go back to not knowing you.</p>
+    <p class="track-note">PERSONAL NOTE: I'm really glad our story became what it is.</p>
+</div>
 
-    <div class="file">
-        <p>TRACK 006 — BEST</p>
-        <p>CLASSIFICATION: VULNERABILITY ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>Some songs make you think about the things you don't always know how to say out loud.</p>
-        <p>I know we're both still figuring things out, and neither of us has to have everything perfectly right. But I hope you know that what we have means a lot to me.</p>
-        <p>PERSONAL NOTE: Even on the days when words get difficult, you're still someone I want to understand.</p>
-    </div>
+<a href="track009.html" class="track restricted">
+    <span class="track-number">TRACK 009 // FINAL ASSOCIATION</span>
+    <h2>[REDACTED]</h2>
+    <p>STATUS: ACCESS RESTRICTED</p>
+    <p>Nine months. Nine tracks. And somehow, I still have more things I want to tell you.</p>
+    <p>This last one isn't here because it's the most beautiful song or because it explains everything.</p>
+    <p>It's here because I wanted to save something special for you.</p>
+    <p class="track-note">ACCESS: CLICK TO OPEN CLASSIFIED FILE →</p>
+</a>
 
-    <div class="file">
-        <p>TRACK 007 — POV</p>
-        <p>CLASSIFICATION: PERSPECTIVE ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>I wonder sometimes what it's like to see yourself through someone else's eyes.</p>
-        <p>I hope you know that I notice so many little things about you. The way you care, the way you joke, the way you make ordinary conversations something I look forward to.</p>
-        <p>PERSONAL NOTE: I wish you could see some of the things I see when I look at you.</p>
-    </div>
+<section class="navigation">
+    <p>CASE 009 // FILE TRANSFER</p>
+    <h2>CONTINUE THE INVESTIGATION</h2>
 
-    <div class="file">
-        <p>TRACK 008 — BACK TO FRIENDS</p>
-        <p>CLASSIFICATION: WHAT-IF ASSOCIATION</p>
-        <p>STATUS: PERMANENTLY SAVED</p>
-        <p>Some songs make you think about how strange it is that one person can become such an important part of your life.</p>
-        <p>I think about how we started, all the conversations that followed, and how much has changed since then. I wouldn't want to go back to not knowing you.</p>
-        <p>PERSONAL NOTE: I'm really glad our story became what it is.</p>
-    </div>
-
-    <a href="track009.html" class="file" style="display:block; text-decoration:none; color:inherit;">
-        <p>TRACK 009 — [REDACTED]</p>
-        <p>CLASSIFICATION: FINAL ASSOCIATION</p>
-        <p>STATUS: ACCESS RESTRICTED</p>
-        <p>Nine months. Nine tracks. And somehow, I still have more things I want to tell you.</p>
-        <p>This last one isn't here because it's the most beautiful song or because it explains everything.</p>
-        <p>It's here because I wanted to save something special for you.</p>
-        <p>PERSONAL NOTE: Some things are better revealed at the end.</p>
-        <p>ACCESS: CLICK TO OPEN CLASSIFIED FILE</p>
-    </a>
-
-    <div class="divider"></div>
-
-    <a class="navigation-link" href="future.html">
+    <a class="nav-link" href="future.html">
         ← PREVIOUS FILE — THE FUTURE FILE
     </a>
 
-    <a class="navigation-link" href="interrogation.html">
+    <a class="nav-link" href="interrogation.html">
         NEXT FILE — THE INTERROGATION ROOM →
     </a>
 
-    <a class="navigation-link" href="evidence.html">
+    <a class="nav-link" href="evidence.html">
         RETURN TO EVIDENCE ROOM
     </a>
+</section>
 
-    <p class="footer">CASE 009 // AUDIO ARCHIVE CLOSED</p>
+<p class="archive-footer">
+    CASE 009 // AUDIO ARCHIVE CLOSED
+</p>
 
 </main>
 </body>
 </html>
-
-
-
